@@ -14,36 +14,45 @@
 </head>
 <body>
     <!-- Preloader -->
-    <div class="preloader">
+    <div class="preloader" role="status" aria-live="polite" aria-label="Loading Harshal Barhate portfolio">
+        <div class="loader-glow loader-glow-one"></div>
+        <div class="loader-glow loader-glow-two"></div>
         <div class="loader-wrapper">
-            <div class="loader-ring"></div>
-            <div class="loader-ring-2"></div>
-            <svg class="loader-logo" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 100px; height: 100px; z-index: 10; position: relative;">
-                <path d="M20 2 L36 11 L36 29 L20 38 L4 29 L4 11 Z" fill="url(#loaderLogoGrad)" stroke="url(#loaderLogoStroke)" stroke-width="0.8"/>
-                <path d="M11 12 L11 28" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
-                <path d="M20 12 L20 28" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
-                <path d="M11 20 L20 20" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
-                <path d="M20 12 Q28 12 28 16.5 Q28 20 20 20" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-                <path d="M20 20 Q29 20 29 24.5 Q29 28 20 28" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-                <defs>
-                    <linearGradient id="loaderLogoGrad" x1="0" y1="0" x2="40" y2="40">
-                        <stop offset="0%" stop-color="#0d9488"/>
-                        <stop offset="40%" stop-color="#0891b2"/>
-                        <stop offset="100%" stop-color="#6366f1"/>
-                    </linearGradient>
-                    <linearGradient id="loaderLogoStroke" x1="0" y1="0" x2="40" y2="40">
-                        <stop offset="0%" stop-color="rgba(13,148,136,0.4)"/>
-                        <stop offset="100%" stop-color="rgba(99,102,241,0.4)"/>
-                    </linearGradient>
-                </defs>
-            </svg>
+            <div class="loader-orbit loader-orbit-one"></div>
+            <div class="loader-orbit loader-orbit-two"></div>
+            <div class="loader-orbit loader-orbit-three"></div>
+            <div class="loader-mark">
+                <svg class="loader-logo" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M20 2 L36 11 L36 29 L20 38 L4 29 L4 11 Z" fill="url(#loaderLogoGrad)" stroke="url(#loaderLogoStroke)" stroke-width="0.8"/>
+                    <path d="M11 12 L11 28" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M20 12 L20 28" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M11 20 L20 20" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M20 12 Q28 12 28 16.5 Q28 20 20 20" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                    <path d="M20 20 Q29 20 29 24.5 Q29 28 20 28" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                    <defs>
+                        <linearGradient id="loaderLogoGrad" x1="0" y1="0" x2="40" y2="40">
+                            <stop offset="0%" stop-color="#22d3ee"/>
+                            <stop offset="48%" stop-color="#6366f1"/>
+                            <stop offset="100%" stop-color="#f472b6"/>
+                        </linearGradient>
+                        <linearGradient id="loaderLogoStroke" x1="0" y1="0" x2="40" y2="40">
+                            <stop offset="0%" stop-color="rgba(34,211,238,0.85)"/>
+                            <stop offset="100%" stop-color="rgba(244,114,182,0.85)"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <div class="loader-copy">
+                <span class="loader-name">HARSHAL<span>.</span>BARHATE</span>
+                <span class="loader-status"><i></i> Building ideas</span>
+            </div>
         </div>
     </div>
 
     <!-- Navigation -->
     <nav class="navbar">
         <div class="container">
-            <div class="logo">
+            <a href="#home" class="logo" aria-label="Harshal Barhate home">
                 <div class="logo-icon">
                     <div class="logo-glow"></div>
                     <svg class="logo-svg" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -68,7 +77,7 @@
                     <div class="logo-shimmer"></div>
                 </div>
                 <span class="logo-text"><span class="logo-first">Harshal</span><span class="logo-dot">.</span><span class="logo-last">Barhate</span></span>
-            </div>
+            </a>
             
             <ul class="nav-links">
                 <li><a href="#home" class="nav-link active" data-section="home">
@@ -212,33 +221,25 @@
     </section>
 
     <!-- Internship Opportunity CTA Banner -->
-    <section class="internship-banner" style="background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(13, 148, 136, 0.1) 100%); border-top: 1px solid rgba(99, 102, 241, 0.2); border-bottom: 1px solid rgba(99, 102, 241, 0.2); padding: 2.5rem 1rem;">
-        <div class="container" style="text-align: center;">
-            <div style="display: flex; align-items: center; justify-content: center; gap: 0.8rem; margin-bottom: 1rem; flex-wrap: wrap;">
-                <span style="font-size: 1.8rem; animation: bounce 2s infinite;">🚀</span>
-                <h2 style="font-size: 1.8rem; font-weight: 700; margin: 0; background: linear-gradient(135deg, #6366f1, #0d9488); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
-                    Actively Looking for Internship Opportunities
-                </h2>
-                <span style="font-size: 1.8rem; animation: bounce 2s infinite;">✨</span>
+    <section class="internship-banner" aria-labelledby="internship-title">
+        <div class="container internship-banner-content">
+            <div class="internship-banner-heading">
+                <span class="internship-banner-icon" aria-hidden="true">🚀</span>
+                <h2 id="internship-title">Actively Looking for Internship Opportunities</h2>
+                <span class="internship-banner-icon" aria-hidden="true">✨</span>
             </div>
-            <p style="font-size: 1.05rem; color: var(--text-secondary); margin: 1rem 0 1.5rem 0; max-width: 600px; margin-left: auto; margin-right: auto;">
-                AI/ML Engineer | Full-Stack Developer | Production Systems Builder
+            <p class="internship-banner-copy">
+                AI/ML Engineer <span aria-hidden="true">•</span> Full-Stack Developer <span aria-hidden="true">•</span> Production Systems Builder
             </p>
-            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-                <a href="mailto:harshalbarhate2028@gmail.com?subject=Internship%20Opportunity" class="btn btn-primary" style="display: inline-flex; align-items: center; gap: 0.5rem;">
+            <div class="internship-banner-actions">
+                <a href="mailto:harshalbarhate2028@gmail.com?subject=Internship%20Opportunity" class="btn btn-primary internship-banner-btn">
                     <i class="fas fa-envelope"></i> Email Me
                 </a>
-                <a href="https://www.linkedin.com/in/harshalbarhate778945ag/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="display: inline-flex; align-items: center; gap: 0.5rem;">
+                <a href="https://www.linkedin.com/in/harshalbarhate778945ag/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary internship-banner-btn">
                     <i class="fab fa-linkedin"></i> LinkedIn Profile
                 </a>
             </div>
         </div>
-        <style>
-            @keyframes bounce {
-                0%, 100% { transform: translateY(0); }
-                50% { transform: translateY(-10px); }
-            }
-        </style>
     </section>
 
     <!-- About Section -->
@@ -1293,7 +1294,6 @@
             <div class="projects-grid">
                 <!-- Project 1: CoastVision -->
                 <div class="project-card featured" data-aos="fade-up">
-                    <div class="project-badge">In Development</div>
                     <div class="project-image">
                         <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=800&h=500&fit=crop&q=80" alt="CoastVision">
                         <div class="project-overlay">
@@ -1341,12 +1341,100 @@
                     </div>
                 </div>
 
-                <!-- Project 2: LetsTravel -->
+                <!-- Project 2: Complaint Intelligence -->
+                <div class="project-card" data-aos="fade-up" data-aos-delay="50">
+                    <div class="project-image">
+                        <img src="https://raw.githubusercontent.com/Harshal-Bsys27/NLP-Complaint-Analyzer-Complaint-Intelligence-/main/docs/screenshots/Homepage.png" alt="Complaint Intelligence analyzer dashboard">
+                        <div class="project-overlay">
+                            <a href="https://github.com/Harshal-Bsys27/NLP-Complaint-Analyzer-Complaint-Intelligence-" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View Complaint Intelligence on GitHub">
+                                <i class="fab fa-github" aria-hidden="true"></i>
+                                <span class="sr-only">GitHub</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">
+                            <i class="fas fa-comments"></i>
+                            Complaint Intelligence
+                        </h3>
+                        <p class="project-desc">
+                            NLP-powered complaint triage dashboard that predicts complaint categories, analyzes sentiment, estimates priority, and recommends a department and next action with explainable signals.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">React + Vite</span>
+                            <span class="tech-tag">FastAPI</span>
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">TF-IDF + Linear SVM</span>
+                        </div>
+                        <ul class="project-outcomes">
+                            <li>Category predictions include confidence and evidence terms.</li>
+                            <li>Sentiment, priority, and department routing support complaint review.</li>
+                            <li>Analytics dashboard, model evaluation, and human feedback workflow.</li>
+                        </ul>
+                        <div class="project-demo vertical">
+                            <a href="#" class="details-btn btn-outline" data-modal-target="#project-modal">
+                                <i class="fas fa-info-circle"></i> Details
+                            </a>
+                        </div>
+                        <div class="project-stats">
+                            <span><i class="fas fa-brain"></i> NLP</span>
+                            <span><i class="fas fa-chart-line"></i> Explainable triage</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3: ProofMark -->
+                <div class="project-card" data-aos="fade-up" data-aos-delay="75">
+                    <div class="project-image">
+                        <img src="https://raw.githubusercontent.com/Harshal-Bsys27/ProofMark-Product-Authenticity-Blockchain/main/docs/screenshots/Home_Page.jpeg" alt="ProofMark product authenticity dashboard">
+                        <div class="project-overlay">
+                            <a href="https://github.com/Harshal-Bsys27/ProofMark-Product-Authenticity-Blockchain" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View ProofMark on GitHub">
+                                <i class="fab fa-github" aria-hidden="true"></i>
+                                <span class="sr-only">GitHub</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">
+                            <i class="fas fa-qrcode"></i>
+                            ProofMark
+                        </h3>
+                        <p class="project-desc">
+                            Blockchain-backed product authenticity verifier. Manufacturers register product fingerprints on-chain; customers check them through QR scans or product details.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">Solidity</span>
+                            <span class="tech-tag">Hardhat</span>
+                            <span class="tech-tag">MetaMask</span>
+                            <span class="tech-tag">SHA-256</span>
+                        </div>
+                        <ul class="project-outcomes">
+                            <li>Manufacturer-authorized product registration with wallet-signed transactions.</li>
+                            <li>QR and manual verification against tamper-evident on-chain hashes.</li>
+                            <li>Read-only customer checks with no wallet required.</li>
+                        </ul>
+                        <div class="project-demo vertical">
+                            <a href="#" class="demo-btn" data-live="https://proof-mark-product-authenticity-blo.vercel.app" data-video="#" target="_blank" rel="noopener noreferrer">
+                                <i class="fas fa-play-circle"></i> View Live Demo
+                            </a>
+                            <a href="#" class="details-btn btn-outline" data-modal-target="#project-modal">
+                                <i class="fas fa-info-circle"></i> Details
+                            </a>
+                        </div>
+                        <div class="project-stats">
+                            <span><i class="fas fa-link"></i> Blockchain</span>
+                            <span><i class="fas fa-shield-alt"></i> Product verification</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4: LetsTravel -->
                 <div class="project-card" data-aos="fade-up" data-aos-delay="100">
                     <div class="project-image">
                         <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&h=500&fit=crop&q=80" alt="Travel Booking">
                         <div class="project-overlay">
-                            <a href="https://github.com/Harshal-Bsys27/LetsTravel" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View LetsTravel on GitHub">
+                            <a href="https://github.com/Harshal-Bsys27/LetsTravel-" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View LetsTravel on GitHub">
                                 <i class="fab fa-github" aria-hidden="true"></i>
                                 <span class="sr-only">GitHub</span>
                             </a>
@@ -1386,7 +1474,7 @@
                     </div>
                 </div>
 
-                <!-- Project 3: HireLens -->
+                <!-- Project 5: HireLens -->
                 <div class="project-card" data-aos="fade-up" data-aos-delay="200">
                     <div class="project-image">
                         <img src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=800&h=500&fit=crop&q=80" alt="Resume Analyzer">
@@ -1432,7 +1520,7 @@
                     </div>
                 </div>
 
-                <!-- Project 4: AI Study Planner -->
+                <!-- Project 6: AI Study Planner -->
                 <div class="project-card" data-aos="fade-up" data-aos-delay="300">
                     <div class="project-image">
                         <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800&h=500&fit=crop&q=80" alt="Study Planner">
@@ -1477,7 +1565,7 @@
                     </div>
                 </div>
 
-                <!-- Project 5: Student Management -->
+                <!-- Project 7: Student Management -->
                 <div class="project-card" data-aos="fade-up" data-aos-delay="400">
                     <div class="project-image">
                         <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800&h=500&fit=crop&q=80" alt="Student Management">
@@ -1616,74 +1704,96 @@
         </div>
     </div>
 
-    <!-- Project Details Modal -->
+    <!-- Dedicated Project Details Page -->
     <div id="project-modal" class="project-modal" aria-hidden="true">
         <div class="project-modal-inner">
-            <button class="modal-close project-close" aria-label="Close details">&times;</button>
-                <div class="project-modal-body">
-                <!-- Compact header with project info -->
-                <div class="modal-header">
-                    <h3 class="modal-title">Project Title</h3>
-                    
-                    <!-- Tab Navigation -->
-                    <div class="modal-tabs">
-                        <button class="modal-tab active" data-tab="overview">
-                            <i class="fas fa-info-circle"></i> Overview
-                        </button>
-                        <button class="modal-tab" data-tab="details">
-                            <i class="fas fa-tasks"></i> Details
-                        </button>
-                        <button class="modal-tab" data-tab="links">
-                            <i class="fas fa-external-link-alt"></i> Links
-                        </button>
-                    </div>
-                    
-                    <!-- Tab Content -->
-                    <div class="modal-tab-content">
-                        <!-- Overview Tab -->
-                        <div class="tab-pane active" id="overview">
-                            <p class="modal-desc">Short description...</p>
-                            <div class="modal-tech-section">
-                                <h4>Technologies</h4>
-                                <ul class="modal-tech"></ul>
-                            </div>
-                        </div>
-                        
-                        <!-- Details Tab -->
-                        <div class="tab-pane" id="details">
-                            <!-- Case study block (shown only for problem-based projects like CoastVision) -->
-                            <div class="modal-case" style="display:none">
-                                <h4>Problem</h4>
-                                <p class="modal-problem"></p>
-
-                                <h4>Approach</h4>
-                                <ul class="modal-approach"></ul>
-
-                                <h4>Impact</h4>
-                                <ul class="modal-impact"></ul>
-                            </div>
-
-                            <!-- Outcomes block: used for standard projects to show concise highlights -->
-                            <div class="modal-outcomes-block" style="display:none">
-                                <h4>Highlights</h4>
-                                <ul class="modal-outcomes"></ul>
-                            </div>
-                        </div>
-                        
-                        <!-- Links Tab -->
-                        <div class="tab-pane" id="links">
-                            <div class="modal-links-section">
-                                <h4>Project Links</h4>
-                                <div class="modal-links"></div>
-                            </div>
+            <button class="modal-close project-close" aria-label="Close project details">&times;</button>
+            <div class="project-page">
+                <header class="project-page-hero">
+                    <div class="project-page-hero-glow"></div>
+                    <div class="project-page-hero-content">
+                        <div class="project-page-eyebrow"><span></span><span class="project-page-kicker">Case study</span></div>
+                        <h2 class="project-page-title">Project Title</h2>
+                        <p class="project-page-description"></p>
+                        <div class="project-page-meta">
+                            <div class="project-page-tech"></div>
+                            <div class="project-page-status"><i class="fas fa-circle"></i> Project case study</div>
                         </div>
                     </div>
+                    <div class="project-page-hero-art" aria-hidden="true">
+                        <div class="project-page-orbit orbit-one"></div>
+                        <div class="project-page-orbit orbit-two"></div>
+                        <div class="project-page-code-icon"><i class="fas fa-code"></i></div>
+                    </div>
+                </header>
+
+                <div class="project-page-actions">
+                    <button class="project-page-back" type="button"><i class="fas fa-arrow-left"></i> Back to projects</button>
+                    <div class="project-page-links"></div>
                 </div>
 
-                <!-- Full-screen screenshots carousel -->
-                <div class="modal-screenshots-section">
-                    <div class="modal-screenshots"></div>
+                <main class="project-page-main">
+                    <section class="project-story-section">
+                        <div class="project-story-heading">
+                            <span class="section-number">01</span>
+                            <div><p class="story-label">The challenge</p><h3>The problem it solves</h3></div>
+                        </div>
+                        <p class="project-page-problem"></p>
+                    </section>
+
+                    <section class="project-story-section project-story-grid">
+                        <div class="project-story-heading">
+                            <span class="section-number">02</span>
+                            <div><p class="story-label">The approach</p><h3>How it was built</h3></div>
+                        </div>
+                        <ol class="project-page-approach"></ol>
+                    </section>
+
+                    <section class="project-story-section project-impact-section">
+                        <div class="project-story-heading">
+                            <span class="section-number">03</span>
+                            <div><p class="story-label">The impact</p><h3>What it delivers</h3></div>
+                        </div>
+                        <div class="project-page-impact"></div>
+                    </section>
+
+                    <section class="project-gallery-section">
+                        <div class="project-gallery-heading">
+                            <div><p class="story-label">Visual walkthrough</p><h3>Project experience</h3></div>
+                            <p>Explore the interface, workflows, and key outputs.</p>
+                        </div>
+                        <div class="project-page-gallery"></div>
+                    </section>
+                </main>
+
+                <footer class="project-page-footer">
+                    <div><p class="story-label">Next project</p><strong>Explore more work</strong></div>
+                    <button class="project-page-next" type="button">Continue exploring <i class="fas fa-arrow-right"></i></button>
+                </footer>
+            </div>
+        </div>
+    </div>
+
+    <!-- Full-screen image zoom viewer -->
+    <div id="image-zoom-modal" class="image-zoom-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Project image viewer">
+        <div class="image-zoom-backdrop" data-close-zoom></div>
+        <div class="image-zoom-shell">
+            <div class="image-zoom-toolbar">
+                <div class="image-zoom-title">
+                    <span class="image-zoom-icon"><i class="fas fa-expand-arrows-alt"></i></span>
+                    <div><strong>Project image</strong><span>Scroll to zoom · Drag to explore</span></div>
                 </div>
+                <div class="image-zoom-controls">
+                    <button class="image-zoom-control" type="button" data-zoom-out aria-label="Zoom out"><i class="fas fa-minus"></i></button>
+                    <button class="image-zoom-control image-zoom-reset" type="button" data-zoom-reset aria-label="Reset image zoom">100%</button>
+                    <button class="image-zoom-control" type="button" data-zoom-in aria-label="Zoom in"><i class="fas fa-plus"></i></button>
+                    <button class="image-zoom-control" type="button" data-zoom-fullscreen aria-label="Toggle fullscreen"><i class="fas fa-maximize"></i></button>
+                    <button class="image-zoom-control image-zoom-close" type="button" data-close-zoom aria-label="Close image viewer"><i class="fas fa-times"></i></button>
+                </div>
+            </div>
+            <div class="image-zoom-stage" tabindex="0" aria-label="Zoomed project image. Use the mouse wheel or controls to zoom.">
+                <img class="image-zoom-image" src="" alt="">
+                <div class="image-zoom-hint"><i class="fas fa-hand-pointer"></i> Drag to pan · Scroll to zoom</div>
             </div>
         </div>
     </div>
@@ -1692,7 +1802,6 @@
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
-                <!-- Quick Links -->
                 <div class="footer-section">
                     <h3 class="footer-title">Navigation</h3>
                     <ul class="footer-links">
@@ -1705,32 +1814,23 @@
                     </ul>
                 </div>
 
-                <!-- Social Links -->
                 <div class="footer-section">
                     <h3 class="footer-title">Connect</h3>
                     <div class="footer-socials">
-                        <a href="https://github.com/Harshal-Bsys27" target="_blank" rel="noopener noreferrer" title="GitHub">
-                            <i class="fab fa-github"></i>
+                        <a href="https://github.com/Harshal-Bsys27" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                            <i class="fab fa-github" aria-hidden="true"></i>
                         </a>
-                        <a href="https://linkedin.com/in/harshal-barhate" target="_blank" rel="noopener noreferrer" title="LinkedIn">
-                            <i class="fab fa-linkedin-in"></i>
-                        </a>
-                        <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" title="Twitter">
-                            <i class="fab fa-twitter"></i>
-                        </a>
-                        <a href="mailto:harshalbarhate2028@gmail.com" title="Email">
-                            <i class="fas fa-envelope"></i>
+                        <a href="https://www.linkedin.com/in/harshalbarhate778945ag/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin-in" aria-hidden="true"></i>
                         </a>
                     </div>
                 </div>
 
-                <!-- Contact Info -->
                 <div class="footer-section">
                     <h3 class="footer-title">Get in Touch</h3>
                     <p class="footer-text">
                         <a href="mailto:harshalbarhate2028@gmail.com">harshalbarhate2028@gmail.com</a>
                     </p>
-                    <p class="footer-text footer-subtitle">Always open to opportunities and collaboration!</p>
                 </div>
             </div>
 
