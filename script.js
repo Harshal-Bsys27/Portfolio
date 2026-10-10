@@ -15,10 +15,15 @@ AOS.init({
 // ========================================
 window.addEventListener('load', () => {
     const preloader = document.querySelector('.preloader');
-    setTimeout(() => {
+    if (!preloader) return;
+
+    const hidePreloader = () => {
         preloader.classList.add('hidden');
-        setTimeout(() => preloader.remove(), 500);
-    }, 1500);
+        preloader.setAttribute('aria-hidden', 'true');
+        setTimeout(() => preloader.remove(), 550);
+    };
+
+    window.setTimeout(hidePreloader, 1800);
 });
 
 // ========================================
@@ -468,210 +473,280 @@ videoModal.addEventListener('click', (e) => {
 });
 
 // ========================================
-// Project Details Modal
+// Dedicated Project Details Page
 // ========================================
 const projectModal = document.getElementById('project-modal');
-const projectModalInner = document.querySelector('.project-modal-inner');
 const projectModalClose = document.querySelector('.project-close');
+const projectModalBack = document.querySelector('.project-page-back');
+const projectModalNext = document.querySelector('.project-page-next');
+const projectModalScrollBuffer = { y: 0, previousState: null, previousHash: '#projects' };
+
+function createProjectAction(href, label, className = 'btn-outline') {
+    const link = document.createElement('a');
+    link.href = href;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.className = className;
+    link.innerHTML = `<i class="fas fa-external-link-alt"></i> ${label}`;
+    return link;
+}
+
+function renderProjectPage(data) {
+    const page = projectModal.querySelector('.project-page');
+    const title = page.querySelector('.project-page-title');
+    const description = page.querySelector('.project-page-description');
+    const tech = page.querySelector('.project-page-tech');
+    const problem = page.querySelector('.project-page-problem');
+    const approach = page.querySelector('.project-page-approach');
+    const impact = page.querySelector('.project-page-impact');
+    const gallery = page.querySelector('.project-page-gallery');
+    const links = page.querySelector('.project-page-links');
+
+    title.textContent = data.title;
+    description.textContent = data.desc;
+    problem.textContent = data.problem || 'This project combines practical engineering, thoughtful product design, and measurable outcomes to solve a real challenge.';
+    tech.innerHTML = '';
+    (data.tech || []).forEach(item => {
+        const tag = document.createElement('span');
+        tag.className = 'project-page-tech-tag';
+        tag.textContent = item;
+        tech.appendChild(tag);
+    });
+
+    approach.innerHTML = '';
+    (data.approach || data.outcomes || []).forEach((item, index) => {
+        const step = document.createElement('li');
+        step.innerHTML = `<span>${String(index + 1).padStart(2, '0')}</span><p>${item}</p>`;
+        approach.appendChild(step);
+    });
+
+    impact.innerHTML = '';
+    (data.impact || data.outcomes || []).forEach(item => {
+        const card = document.createElement('article');
+        card.className = 'impact-card';
+        card.innerHTML = `<i class="fas fa-check-circle"></i><p>${item}</p>`;
+        impact.appendChild(card);
+    });
+
+    gallery.innerHTML = '';
+    (data.screenshots || []).forEach((src, index) => {
+        const figure = document.createElement('figure');
+        figure.className = 'project-gallery-card';
+        figure.innerHTML = `<img class="is-zoomable" src="${src}" alt="${data.title} project preview ${index + 1}" loading="lazy" role="button" tabindex="0" data-zoom-src="${src}" data-zoom-alt="${data.title} project preview ${index + 1}"><figcaption><span>0${index + 1}</span><strong>Project preview</strong></figcaption>`;
+        gallery.appendChild(figure);
+    });
+
+    links.innerHTML = '';
+    if (data.repo && data.repo !== '#') links.appendChild(createProjectAction(data.repo, 'Repository'));
+    if (data.live && data.live !== '#') links.appendChild(createProjectAction(data.live, 'Live demo', 'demo-btn'));
+    document.title = `${data.title} — Harshal Barhate Portfolio`;
+    projectModal.dataset.project = data.title;
+}
 
 function openProjectModal(data, skipPush = false) {
-    projectModal.querySelector('.modal-title').textContent = data.title || 'Project';
-    projectModal.querySelector('.modal-desc').textContent = data.desc || '';
-
-    // Show either a case-study (Problem / Approach / Impact) or a simple highlights list.
-    const caseBlock = projectModal.querySelector('.modal-case');
-    const outcomesBlock = projectModal.querySelector('.modal-outcomes-block');
-    const problemEl = projectModal.querySelector('.modal-problem');
-    const approachEl = projectModal.querySelector('.modal-approach');
-    const impactEl = projectModal.querySelector('.modal-impact');
-    const outcomesEl = projectModal.querySelector('.modal-outcomes');
-
-    // Reset blocks
-    caseBlock.style.display = 'none';
-    outcomesBlock.style.display = 'none';
-    problemEl.textContent = '';
-    approachEl.innerHTML = '';
-    impactEl.innerHTML = '';
-    outcomesEl.innerHTML = '';
-
-    if (data.problem && data.approach && data.impact) {
-        caseBlock.style.display = '';
-        problemEl.textContent = data.problem || '';
-        (data.approach || []).forEach(item => { const li = document.createElement('li'); li.textContent = item; approachEl.appendChild(li); });
-        (data.impact || []).forEach(item => { const li = document.createElement('li'); li.textContent = item; impactEl.appendChild(li); });
-    } else {
-        outcomesBlock.style.display = '';
-        // Prefer exact HTML pasted on the card
-        if (data.outcomesHTML && data.outcomesHTML.trim().length) {
-            outcomesEl.innerHTML = data.outcomesHTML;
-        } else if (Array.isArray(data.outcomes) && data.outcomes.length) {
-            data.outcomes.forEach(item => { const li = document.createElement('li'); li.textContent = item; outcomesEl.appendChild(li); });
-        }
-    }
-
-    // Tech tags
-    const techList = projectModal.querySelector('.modal-tech');
-    techList.innerHTML = '';
-    (data.tech || []).forEach(t => { const el = document.createElement('span'); el.className = 'tech-tag'; el.textContent = t; techList.appendChild(el); });
-
-    // Screenshots - Create carousel
-    const shots = projectModal.querySelector('.modal-screenshots');
-    shots.innerHTML = '';
-    
-    if (data.screenshots && data.screenshots.length > 0) {
-        const carousel = document.createElement('div');
-        carousel.className = 'screenshot-carousel';
-        
-        const container = document.createElement('div');
-        container.className = 'carousel-container';
-        
-        const slides = document.createElement('div');
-        slides.className = 'carousel-slides';
-        
-        data.screenshots.forEach((src, index) => {
-            const slide = document.createElement('div');
-            slide.className = 'carousel-slide' + (index === 0 ? ' active' : '');
-            const img = document.createElement('img');
-            img.src = src;
-            img.alt = `${data.title} screenshot ${index + 1}`;
-            slide.appendChild(img);
-            slides.appendChild(slide);
-        });
-        
-        container.appendChild(slides);
-
-        // Navigation buttons + indicators + thumbnails
-        if (data.screenshots.length > 1) {
-            const prevBtn = document.createElement('button');
-            prevBtn.className = 'carousel-prev';
-            prevBtn.innerHTML = '&#10094;';
-            prevBtn.setAttribute('aria-label', 'Previous screenshot');
-            
-            const nextBtn = document.createElement('button');
-            nextBtn.className = 'carousel-next';
-            nextBtn.innerHTML = '&#10095;';
-            nextBtn.setAttribute('aria-label', 'Next screenshot');
-            
-            container.appendChild(prevBtn);
-            container.appendChild(nextBtn);
-            
-            // Play / Fullscreen controls (overlay)
-            const controls = document.createElement('div');
-            controls.className = 'carousel-controls';
-
-            const playBtn = document.createElement('button');
-            playBtn.className = 'carousel-play';
-            playBtn.innerHTML = '⏸';
-            playBtn.setAttribute('aria-label', 'Pause slideshow');
-
-            const fsBtn = document.createElement('button');
-            fsBtn.className = 'carousel-fullscreen';
-            fsBtn.innerHTML = '⤢';
-            fsBtn.setAttribute('aria-label', 'Toggle fullscreen');
-
-            controls.appendChild(playBtn);
-            controls.appendChild(fsBtn);
-            container.appendChild(controls);
-            
-            // Indicators
-            const indicators = document.createElement('div');
-            indicators.className = 'carousel-indicators';
-
-            const thumbs = document.createElement('div');
-            thumbs.className = 'carousel-thumbs';
-
-            data.screenshots.forEach((src, index) => {
-                const indicator = document.createElement('button');
-                indicator.className = 'carousel-indicator' + (index === 0 ? ' active' : '');
-                indicator.setAttribute('aria-label', `Go to screenshot ${index + 1}`);
-                indicators.appendChild(indicator);
-
-                const thumb = document.createElement('img');
-                thumb.src = src;
-                thumb.alt = `${data.title} thumbnail ${index + 1}`;
-                if (index === 0) thumb.classList.add('active');
-                thumb.dataset.index = index;
-                thumbs.appendChild(thumb);
-            });
-
-            carousel.appendChild(container);
-            carousel.appendChild(indicators);
-            carousel.appendChild(thumbs);
-
-            // Initialize carousel functionality
-            initializeCarousel(carousel, data.screenshots.length);
-        } else {
-            carousel.appendChild(container);
-        }
-        
-        shots.appendChild(carousel);
-    }
-
-    // Links
-    const links = projectModal.querySelector('.modal-links');
-    links.innerHTML = '';
-    if (data.repo) { const a = document.createElement('a'); a.href = data.repo; a.target = '_blank'; a.className = 'btn-outline'; a.textContent = 'Repository'; links.appendChild(a); }
-    if (data.live) { const a = document.createElement('a'); a.href = data.live; a.target = '_blank'; a.className = 'demo-btn'; a.textContent = 'Live Demo'; links.appendChild(a); }
-
-    // remember current hash so we can restore after closing
-    projectModal.dataset.prevHash = location.hash || '#projects';
-    projectModal.classList.add('open'); 
+    projectModalScrollBuffer.y = window.scrollY;
+    projectModalScrollBuffer.previousState = history.state;
+    projectModalScrollBuffer.previousHash = location.hash || '#projects';
+    document.body.classList.add('modal-open');
+    renderProjectPage(data);
+    projectModal.classList.add('open');
     projectModal.setAttribute('aria-hidden', 'false');
-    
-    // Initialize tab functionality
-    initializeModalTabs();
-    // Push history state so back/forward works for modals
+
     if (!skipPush) {
         try {
-            const slug = 'project-' + encodeURIComponent((data.title||'').replace(/\s+/g,'-'));
+            const slug = 'project-' + encodeURIComponent((data.title || '').replace(/\s+/g, '-'));
             history.pushState({ modal: 'project', project: data.title }, '', '#' + slug);
+            window.scrollTo({ top: projectModalScrollBuffer.y, left: 0, behavior: 'auto' });
         } catch (e) {}
     }
 }
 
-function initializeModalTabs() {
-    const tabs = projectModal.querySelectorAll('.modal-tab');
-    const tabPanes = projectModal.querySelectorAll('.tab-pane');
-    
-    tabs.forEach(tab => {
-        tab.addEventListener('click', () => {
-            // Remove active class from all tabs
-            tabs.forEach(t => t.classList.remove('active'));
-            // Add active class to clicked tab
-            tab.classList.add('active');
-            
-            // Hide all tab panes
-            tabPanes.forEach(pane => pane.classList.remove('active'));
-            
-            // Show the corresponding tab pane
-            const targetTab = tab.getAttribute('data-tab');
-            const targetPane = projectModal.querySelector(`#${targetTab}`);
-            if (targetPane) {
-                targetPane.classList.add('active');
-            }
-        });
-    });
-}
-
 function closeProjectModal() {
-    // Stop any running carousels inside modal
-    projectModal.querySelectorAll('.screenshot-carousel').forEach(c => { try { if (c._stop) c._stop(); } catch(e){} });
-    projectModal.classList.remove('open'); projectModal.setAttribute('aria-hidden', 'true');
+    projectModal.classList.remove('open');
+    projectModal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+    document.title = 'Harshal Barhate | CSE AIML Portfolio';
 
-    // Restore previous hash (URL) and scroll to that section if available
     try {
-        const prev = projectModal.dataset.prevHash || '';
-        if (prev && prev !== location.hash) {
-            // Update URL without adding an extra history entry
-            history.replaceState({ section: prev.replace('#','') }, '', prev);
-            const el = document.getElementById(prev.replace('#',''));
-            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-    } catch (e) { /* noop */ }
+        const previousState = projectModalScrollBuffer.previousState || { section: projectModalScrollBuffer.previousHash.slice(1) };
+        const previousHash = projectModalScrollBuffer.previousHash || '#projects';
+        history.replaceState(previousState, '', previousHash);
+    } catch (e) {}
+
+    window.scrollTo({ top: projectModalScrollBuffer.y, left: 0, behavior: 'auto' });
 }
 
 projectModalClose.addEventListener('click', closeProjectModal);
+projectModalBack.addEventListener('click', closeProjectModal);
+projectModalNext.addEventListener('click', closeProjectModal);
 projectModal.addEventListener('click', (e) => { if (e.target === projectModal) closeProjectModal(); });
+window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && projectModal.classList.contains('open')) closeProjectModal();
+});
+
+// ========================================
+// FULL-SCREEN PROJECT IMAGE ZOOM VIEWER
+// ========================================
+const zoomModal = document.getElementById('image-zoom-modal');
+const zoomStage = zoomModal.querySelector('.image-zoom-stage');
+const zoomImage = zoomModal.querySelector('.image-zoom-image');
+const zoomResetBtn = zoomModal.querySelector('[data-zoom-reset]');
+const zoomTitle = zoomModal.querySelector('.image-zoom-title div span');
+const zoomButtons = zoomModal.querySelectorAll('[data-zoom-in], [data-zoom-out], [data-zoom-reset], [data-zoom-fullscreen], [data-close-zoom]');
+const zoomState = { scale: 1, x: 0, y: 0, pointerMap: new Map(), pinchDistance: 0, pinchScale: 1 };
+
+function clampZoom(value) {
+    return Math.min(8, Math.max(1, Number(value.toFixed(2))));
+}
+
+function setZoomTransform() {
+    zoomImage.style.transform = `translate3d(${zoomState.x}px, ${zoomState.y}px, 0) scale(${zoomState.scale})`;
+    zoomResetBtn.textContent = `${Math.round(zoomState.scale * 100)}%`;
+}
+
+function resetZoom() {
+    zoomState.scale = 1;
+    zoomState.x = 0;
+    zoomState.y = 0;
+    setZoomTransform();
+}
+
+function updateZoom(nextScale, anchorX = 0, anchorY = 0) {
+    const previousScale = zoomState.scale;
+    const clampedScale = clampZoom(nextScale);
+    if (previousScale !== clampedScale) {
+        zoomState.x = anchorX - (anchorX - zoomState.x) * (clampedScale / previousScale);
+        zoomState.y = anchorY - (anchorY - zoomState.y) * (clampedScale / previousScale);
+    }
+    zoomState.scale = clampedScale;
+    setZoomTransform();
+}
+
+function openImageZoom(image) {
+    const src = image.dataset.zoomSrc;
+    const alt = image.dataset.zoomAlt || image.alt;
+    zoomImage.src = src;
+    zoomImage.alt = alt;
+    zoomTitle.textContent = alt;
+    resetZoom();
+    zoomModal.classList.add('open');
+    zoomModal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
+}
+
+function closeImageZoom() {
+    zoomModal.classList.remove('open');
+    zoomModal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+    zoomImage.src = '';
+    resetZoom();
+}
+
+function getPointerDistance() {
+    const points = Array.from(zoomState.pointerMap.values());
+    if (points.length < 2) return 0;
+    return Math.hypot(points[0].x - points[1].x, points[0].y - points[1].y);
+}
+
+projectModal.addEventListener('click', (e) => {
+    const zoomImageTrigger = e.target.closest('[data-zoom-src]');
+    if (!zoomImageTrigger) return;
+    e.preventDefault();
+    e.stopPropagation();
+    openImageZoom(zoomImageTrigger);
+});
+
+projectModal.addEventListener('keydown', (e) => {
+    if (!e.target.closest('[data-zoom-src]')) return;
+    if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openImageZoom(e.target);
+    }
+});
+
+zoomModal.addEventListener('click', (e) => {
+    if (e.target.closest('[data-close-zoom]')) closeImageZoom();
+    if (e.target.closest('[data-zoom-in]')) updateZoom(zoomState.scale + .5);
+    if (e.target.closest('[data-zoom-out]')) updateZoom(zoomState.scale - .5);
+    if (e.target.closest('[data-zoom-reset]')) resetZoom();
+    if (e.target.closest('[data-zoom-fullscreen]')) {
+        if (!document.fullscreenElement) zoomModal.requestFullscreen?.();
+        else document.exitFullscreen?.();
+    }
+});
+
+zoomStage.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    const direction = e.deltaY < 0 ? 1 : -1;
+    const rect = zoomStage.getBoundingClientRect();
+    const anchorX = e.clientX - rect.left - rect.width / 2;
+    const anchorY = e.clientY - rect.top - rect.height / 2;
+    updateZoom(zoomState.scale + direction * .25, anchorX, anchorY);
+}, { passive: false });
+
+zoomStage.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 && e.pointerType !== 'touch') return;
+    zoomState.pointerMap.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    zoomStage.setPointerCapture(e.pointerId);
+    zoomStage.classList.add('dragging');
+    if (zoomState.pointerMap.size === 2) {
+        zoomState.pinchDistance = getPointerDistance();
+        zoomState.pinchScale = zoomState.scale;
+    }
+});
+
+zoomStage.addEventListener('pointermove', (e) => {
+    if (!zoomState.pointerMap.has(e.pointerId)) return;
+    const previous = zoomState.pointerMap.get(e.pointerId);
+    zoomState.pointerMap.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+    if (zoomState.pointerMap.size === 2) {
+        const distance = getPointerDistance();
+        if (zoomState.pinchDistance > 0) {
+            const ratio = distance / zoomState.pinchDistance;
+            updateZoom(zoomState.pinchScale * ratio);
+        }
+        zoomState.pinchDistance = distance;
+        zoomState.pinchScale = zoomState.scale;
+        return;
+    }
+
+    if (zoomState.scale > 1) {
+        zoomState.x += e.clientX - previous.x;
+        zoomState.y += e.clientY - previous.y;
+        setZoomTransform();
+    }
+});
+
+zoomStage.addEventListener('pointerup', (e) => {
+    zoomState.pointerMap.delete(e.pointerId);
+    if (zoomState.pointerMap.size < 2) {
+        zoomState.pinchDistance = 0;
+        zoomState.pinchScale = zoomState.scale;
+    }
+    if (zoomState.pointerMap.size === 0) zoomStage.classList.remove('dragging');
+});
+
+zoomStage.addEventListener('pointercancel', () => {
+    zoomState.pointerMap.clear();
+    zoomState.pinchDistance = 0;
+    zoomStage.classList.remove('dragging');
+});
+
+zoomStage.addEventListener('dblclick', () => {
+    updateZoom(zoomState.scale > 1 ? 1 : 2);
+});
+
+zoomStage.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeImageZoom();
+    if (e.key === '+' || e.key === '=') updateZoom(zoomState.scale + .5);
+    if (e.key === '-') updateZoom(zoomState.scale - .5);
+    if (e.key === '0') resetZoom();
+});
+
+window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && zoomModal.classList.contains('open')) closeImageZoom();
+});
 
 // ========================================
 // CAROUSEL FUNCTIONALITY
@@ -803,6 +878,55 @@ const projectData = {
         repo: 'https://github.com/Harshal-Bsys27/CoastVision',
         live: '#'
     },
+    'Complaint Intelligence': {
+        title: 'Complaint Intelligence',
+        desc: 'An explainable NLP workspace for customer complaint triage. It predicts complaint category, surfaces sentiment and priority signals, recommends a department and next action, and provides analytics for human review.',
+        tech: ['React + Vite', 'FastAPI', 'Python', 'TF-IDF', 'Linear SVM', 'scikit-learn', 'NLTK'],
+        problem: 'Customer complaint narratives can take time to review and route consistently. Analysts need a structured first-pass summary without treating automated predictions as final decisions.',
+        approach: [
+            'Preprocesses complaint text consistently and classifies categories with TF-IDF features and a Linear Support Vector Classifier.',
+            'Combines sentiment model signals with transparent keyword rules for priority, department routing, risk, and recommended next action.',
+            'Connects a React and Vite dashboard to a FastAPI service, with model evaluation, analytics, and a human feedback workflow.'
+        ],
+        impact: [
+            'Turns complaint narratives into category predictions, confidence, evidence terms, sentiment, and routing suggestions for analyst review.',
+            'Makes model performance inspectable through comparison metrics and a confusion matrix.',
+            'Designed as an academic demonstration and decision-support tool; outputs require human review.'
+        ],
+        screenshots: [
+            'https://raw.githubusercontent.com/Harshal-Bsys27/NLP-Complaint-Analyzer-Complaint-Intelligence-/main/docs/screenshots/Homepage.png',
+            'https://raw.githubusercontent.com/Harshal-Bsys27/NLP-Complaint-Analyzer-Complaint-Intelligence-/main/docs/screenshots/Analyze_Result.png',
+            'https://raw.githubusercontent.com/Harshal-Bsys27/NLP-Complaint-Analyzer-Complaint-Intelligence-/main/docs/screenshots/anayltics_section.png',
+            'https://raw.githubusercontent.com/Harshal-Bsys27/NLP-Complaint-Analyzer-Complaint-Intelligence-/main/docs/screenshots/model_evaluation.png'
+        ],
+        repo: 'https://github.com/Harshal-Bsys27/NLP-Complaint-Analyzer-Complaint-Intelligence-'
+    },
+    'ProofMark': {
+        title: 'ProofMark',
+        desc: 'A blockchain-based product authenticity system that records SHA-256 product fingerprints in a smart contract and lets customers verify registered products using QR codes or product details.',
+        tech: ['React', 'Solidity', 'Hardhat', 'ethers.js', 'MetaMask', 'SHA-256', 'QR Codes', 'Sepolia'],
+        problem: 'Counterfeit products undermine consumer trust, while paper labels and centralized records can be copied or altered. Customers need a transparent way to check whether product details match a manufacturer-registered record.',
+        approach: [
+            'Generates a SHA-256 fingerprint from product identity details and registers it through an access-controlled Solidity contract.',
+            'Uses React, ethers.js, and MetaMask for wallet-connected manufacturer transactions, with Hardhat local development and Sepolia support.',
+            'Creates QR proofs and supports customer checks by QR scan, image upload, or manual entry using a read-only blockchain lookup.'
+        ],
+        impact: [
+            'Provides a transparent on-chain record and a clear authentic or not-verified result without requiring customers to connect a wallet or pay gas for verification.',
+            'Includes product registration, QR proof generation, ledger views, and public-testnet support in a demo-ready application.',
+            'A matching blockchain record verifies registered product data, not the physical item itself; authenticity still depends on trustworthy manufacturer input.'
+        ],
+        screenshots: [
+            'https://raw.githubusercontent.com/Harshal-Bsys27/ProofMark-Product-Authenticity-Blockchain/main/docs/screenshots/Home_Page.jpeg',
+            'https://raw.githubusercontent.com/Harshal-Bsys27/ProofMark-Product-Authenticity-Blockchain/main/docs/screenshots/Registration_form.jpeg',
+            'https://raw.githubusercontent.com/Harshal-Bsys27/ProofMark-Product-Authenticity-Blockchain/main/docs/screenshots/Generated_SHA-256_hash.jpeg',
+            'https://raw.githubusercontent.com/Harshal-Bsys27/ProofMark-Product-Authenticity-Blockchain/main/docs/screenshots/QR_proof.jpeg',
+            'https://raw.githubusercontent.com/Harshal-Bsys27/ProofMark-Product-Authenticity-Blockchain/main/docs/screenshots/Authentic_verification_result.jpeg',
+            'https://raw.githubusercontent.com/Harshal-Bsys27/ProofMark-Product-Authenticity-Blockchain/main/docs/screenshots/Blockchain_Ledger_page.jpeg'
+        ],
+        repo: 'https://github.com/Harshal-Bsys27/ProofMark-Product-Authenticity-Blockchain',
+        live: 'https://proof-mark-product-authenticity-blo.vercel.app'
+    },
     'LetsTravel': {
         title: 'LetsTravel',
         desc: 'Full-stack travel booking platform with personalized itinerary generation and PDF ticketing.',
@@ -820,7 +944,7 @@ const projectData = {
             'screenshots/letstravel_ticket.png',
             'screenshots/letstravel_dashboard.png'
         ],
-        repo:'https://github.com/Harshal-Bsys27/LetsTravel',
+        repo:'https://github.com/Harshal-Bsys27/LetsTravel-',
         live:'https://letstravel-w00j.onrender.com'
     },
     'HireLens': {
@@ -881,6 +1005,76 @@ const projectData = {
         live:'https://student-management-system-4ptl.onrender.com/'
     }
 }
+
+document.querySelectorAll('.project-card').forEach(card => {
+    const repositoryLink = card.querySelector('.project-link[href^="https://github.com/"]');
+    if (!repositoryLink) return;
+
+    const repositoryUrl = new URL(repositoryLink.href);
+    const [owner, repository] = repositoryUrl.pathname.split('/').filter(Boolean);
+    if (!owner || !repository) return;
+
+    let stats = card.querySelector('.project-stats');
+    if (!stats) {
+        stats = document.createElement('div');
+        stats.className = 'project-stats';
+        card.querySelector('.project-content').append(stats);
+    }
+
+    const starLink = document.createElement('a');
+    const starIcon = document.createElement('i');
+    const starLabel = document.createElement('span');
+    const starCount = document.createElement('span');
+    const repositoryName = `${owner}/${repository}`;
+    const cacheKey = `github-stars:${repositoryName}`;
+    starLink.className = 'project-star-link';
+    starLink.href = repositoryUrl.href;
+    starLink.target = '_blank';
+    starLink.rel = 'noopener noreferrer';
+    starLink.title = `Open ${repositoryName} on GitHub to star it`;
+    starIcon.className = 'fas fa-star';
+    starIcon.setAttribute('aria-hidden', 'true');
+    starLabel.textContent = 'Star';
+    starCount.className = 'project-star-count';
+    starCount.textContent = '...';
+    starLink.append(starIcon, starLabel, starCount);
+    stats.append(starLink);
+
+    const showCount = count => {
+        const formattedCount = new Intl.NumberFormat().format(count);
+        const starWord = count === 1 ? 'star' : 'stars';
+        starCount.textContent = formattedCount;
+        starLink.setAttribute('aria-label', `${repositoryName} has ${formattedCount} ${starWord}. Open on GitHub to star it.`);
+        starLink.title = `Open ${repositoryName} on GitHub to star it (${formattedCount} ${starWord})`;
+    };
+
+    try {
+        const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+        if (cached && Date.now() - cached.updatedAt < 900000) {
+            showCount(cached.count);
+            return;
+        }
+    } catch {}
+
+    fetch(`https://api.github.com/repos/${owner}/${repository}`, {
+        headers: { Accept: 'application/vnd.github+json' }
+    })
+        .then(response => {
+            if (!response.ok) throw new Error(`GitHub API returned ${response.status}`);
+            return response.json();
+        })
+        .then(data => {
+            if (!Number.isInteger(data.stargazers_count)) throw new Error('GitHub star count unavailable');
+            showCount(data.stargazers_count);
+            try {
+                localStorage.setItem(cacheKey, JSON.stringify({ count: data.stargazers_count, updatedAt: Date.now() }));
+            } catch {}
+        })
+        .catch(() => {
+            starCount.textContent = '';
+            starLink.setAttribute('aria-label', `Open ${repositoryName} on GitHub to star it`);
+        });
+});
 
 document.querySelectorAll('.details-btn').forEach(btn => {
     btn.addEventListener('click', (e) => {
