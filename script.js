@@ -13,18 +13,25 @@ AOS.init({
 // ========================================
 // PRELOADER
 // ========================================
-window.addEventListener('load', () => {
+const hidePortfolioPreloader = () => {
     const preloader = document.querySelector('.preloader');
-    if (!preloader) return;
+    if (!preloader || preloader.classList.contains('hidden')) return;
 
-    const hidePreloader = () => {
-        preloader.classList.add('hidden');
-        preloader.setAttribute('aria-hidden', 'true');
-        setTimeout(() => preloader.remove(), 550);
-    };
+    preloader.classList.add('hidden');
+    preloader.setAttribute('aria-hidden', 'true');
+    window.setTimeout(() => preloader.remove(), 550);
+};
 
-    window.setTimeout(hidePreloader, 1800);
-});
+if (document.readyState === 'loading') {
+    window.addEventListener('DOMContentLoaded', () => {
+        window.setTimeout(hidePortfolioPreloader, 1200);
+    }, { once: true });
+} else {
+    window.setTimeout(hidePortfolioPreloader, 1200);
+}
+
+window.addEventListener('load', hidePortfolioPreloader, { once: true });
+window.setTimeout(hidePortfolioPreloader, 4000);
 
 // ========================================
 // THEME TOGGLE
